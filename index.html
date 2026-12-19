@@ -12,6 +12,24 @@
 
 		<!-- Theme used for syntax highlighted code -->
 		<link rel="stylesheet" href="plugin/highlight/monokai.css">
+	<style>
+      #bitcoin-scale {
+        background: transparent;
+        border: 0;
+        color: #aaa;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.65em;
+        margin-left: 1em;
+        padding: 0.4em;
+        width: 7em;
+      }
+
+      #bitcoin-scale:hover, #bitcoin-scale:focus-visible {
+        color: #fff;
+        text-decoration: underline;
+      }
+    </style>
 	</head>
 	<body>
 		<div class="reveal">
@@ -140,7 +158,7 @@
             * 2009 die erste Version des Bitcoin Core <!-- .element: class="fragment" -->
             * Identität ungeklärt, Einzelperson oder Personengruppe? <!-- .element: class="fragment" -->
             * Seit 2011 untergetaucht oder verstorben <!-- .element: class="fragment" -->
-            * Wäre heute einer der reichsten Menschen<br><small>(1.1 Millionen BTC)</small> <!-- .element: class="fragment" -->
+            * Wäre heute einer der reichsten Menschen<!-- .element: class="fragment" --><br><small>(1.1 Millionen BTC)</small> <!-- .element: class="fragment" -->
           </textarea>
         </section>
 				<section data-markdown>
@@ -225,6 +243,16 @@
               <small class="fragment" style="float: right;"><a href="#how-chained/0">zurück</a></small>
             </textarea>
           </section>
+        </section>
+        <section data-markdown id="bitcoin-hash-security">
+          <textarea data-template>
+            ## Gefährden KI und Quantencomputer SHA-256?
+            * <!-- .element: class="fragment" --> <strong>KI</strong> hat bisher keinen öffentlich bekannten, praktisch nutzbaren Angriff auf SHA-256 ermöglicht.
+            * <!-- .element: class="fragment" --> <strong>Quantencomputer</strong> könnten beim Mining schneller einen passenden Hash finden. Ein praktischer Vorteil ist bisher nicht belegt.
+            * <!-- .element: class="fragment" --> Das größere Quantenrisiko betrifft die <strong>digitalen Signaturen</strong>, mit denen wir Bitcoin-Zahlungen freigeben.
+
+            <small>Stand Dezember 2026 · [KI](https://www.swanbitcoin.com/education/is-bitcoin-safe-from-ai/) · [Mining](https://arxiv.org/abs/2606.14484) · [Signaturen](https://bitcoinops.org/en/newsletters/2026/12/18/)</small>
+          </textarea>
         </section>
         <section data-markdown>
           <textarea data-template>
@@ -373,7 +401,7 @@
           <textarea data-template>
             ## Typen von Wallets
             * Custodial Wallets (z.B. bei einer Börse) <!-- .element: class="fragment" -->
-              * "Not your keys, not your coins" <!-- .element: class="fragment" -->
+              * <!-- .element: class="fragment" --> <a href="https://www.youtube.com/watch?v=gB4wrX2iICA" target="_blank" rel="noopener">Not your keys, not your coins</a>
             * Paper Wallets <!-- .element: class="fragment" -->
             * Software Wallets <!-- .element: class="fragment" -->
             * Hardware Wallets <!-- .element: class="fragment" -->
@@ -398,6 +426,28 @@
             * Outputs: Scripts (Legt fest, was nötig ist, um die BTC wieder auszugeben)<!-- .element: class="fragment" -->
             * Script-Möglichkeiten bei Bitcoin begrenzt.<!-- .element: class="fragment" -->
           </textarea>
+        </section>
+        <section>
+          <section data-markdown id="bitcoin-signature-security">
+            <textarea data-template>
+              ### Sind meine Bitcoins in Gefahr?
+              * <!-- .element: class="fragment" --> Bisher kann kein bekannter Quantencomputer Bobs Signatur fälschen.
+              * <!-- .element: class="fragment" --> Mit künftigen Quantencomputern könnte jemand Bobs Bitcoins ohne seine Zustimmung ausgeben. <small><a href="#/bitcoin-signature-example">Wie wäre das möglich? ↓</a></small>
+              * <!-- .element: class="fragment" --> Bitcoin-Entwickler arbeiten bereits an quantenresistenten Signaturen.
+              * <!-- .element: class="fragment" --> Bob müsste seine Bitcoins dann voraussichtlich auf eine quantenresistente Adresse übertragen.
+            </textarea>
+          </section>
+          <section data-markdown id="bitcoin-signature-example">
+            <textarea data-template>
+              ### Wie wäre ein solcher Diebstahl möglich?
+              * <!-- .element: class="fragment" --> Bob signiert mit seinem <strong>Private Key</strong>. Die Nodes prüfen die Signatur mit seinem <strong>Public Key</strong>.
+              * <!-- .element: class="fragment" --> Bob kann seinen Public Key leicht berechnen. Umgekehrt ist das heute praktisch unmöglich.
+              * <!-- .element: class="fragment" --> Ein künftiger Quantencomputer könnte aus Bobs Public Key den Private Key berechnen.
+              * <!-- .element: class="fragment" --> Die Nodes würden auch eine fremde Zahlung mit Bobs gültiger Signatur akzeptieren.
+
+              <small>[Bitcoin Optech · Dezember 2026](https://bitcoinops.org/en/newsletters/2026/12/18/) · [Zurück ↑](#/bitcoin-signature-security/1)</small>
+            </textarea>
+          </section>
         </section>
         <section data-markdown>
           <textarea data-template>
@@ -484,22 +534,54 @@
           </textarea>
         </section>
         <section>
-          <section data-markdown>
+          <section data-markdown id="bitcoin-future">
             <textarea data-template>
-              ### Bitcoin
-              * Es wird maximal 21 Millionen Bitcoin geben<!-- .element: class="fragment" -->
-              * Mining reward wird ca. alle 4 Jahre halbiert<!-- .element: class="fragment" -->
-              * Ca. 2140 wird der letzte Satoshi (= 0,00000001 BTC) gemint<!-- .element: class="fragment" -->
-              * Skalierungsproblem <!-- .element: class="fragment" -->
-                * Lightning Network ⚡<!-- .element: class="fragment" -->
-                * Liquid Chain <!-- .element: class="fragment" -->
-                * ... <!-- .element: class="fragment" -->
+              ## Bitcoin
+              #### Technische Weiterentwicklung
+              * Skalierbarkeit <!-- .element: class="fragment" -->
+                * <!-- .element: class="fragment" --> <a href="#/lightning-network">Lightning Network ⚡</a>
+                * Liquid Network <!-- .element: class="fragment" -->
+              * Quantenresistenz <!-- .element: class="fragment" -->
+                * Mehrere Entwickler von Bitcoin Core arbeiten an quantenresistenten Signaturen. <!-- .element: class="fragment" -->
+                * Nutzer müssten ihre Bitcoin voraussichtlich auf quantenresistente Adressen übertragen. <!-- .element: class="fragment" -->
             </textarea>
           </section>
-          <section>
+          <section id="lightning-network">
             <h5>Route im Lightning Network</h5>
-            <img src="img/node_mesh_network_lightning.svg" alt="" width="600" style="background-color: white; padding: 10px; object-fit: contain;">
+            <img src="img/node_mesh_network_lightning.svg" alt="Zahlungsroute über mehrere Lightning-Knoten" width="600" style="background-color: white; padding: 10px; object-fit: contain; max-height: 480px;">
+            <div><small><a href="#/bitcoin-future/1">Zurück ↑</a></small></div>
           </section>
+        </section>
+        <section>
+          <section data-markdown id="bitcoin-supply">
+            <textarea data-template>
+              ## Bitcoin
+              #### Geldmenge und Kursentwicklung
+              * Es wird maximal 21 Millionen Bitcoin geben. <!-- .element: class="fragment" -->
+              * <!-- .element: class="fragment" --> <a href="#/bitcoin-halvings">Etwa alle vier Jahre halbiert sich die Menge neuer Bitcoin pro Block.</a>
+              * Um 2140 wird der letzte Satoshi gemint. <!-- .element: class="fragment" -->
+              * Wie sich der Kurs nach dem nächsten Halving entwickelt, bleibt offen. <!-- .element: class="fragment" -->
+
+              Note:
+              Ein Satoshi entspricht 0,00000001 BTC.
+            </textarea>
+          </section>
+          <section id="bitcoin-halvings">
+            <h3>Bitcoin-Kurs und Halvings</h3>
+            <img src="img/bitcoin-halvings.svg" width="950" style="margin: 0" alt="Bitcoin-Kurs in US-Dollar seit 2011. Die Halvings 2012, 2016, 2020 und 2024 senkten die Menge neuer Bitcoin pro Block von 50 auf 3,125 BTC. Voraussichtlich im April 2028 sinkt sie auf 1,5625 BTC.">
+            <small><a href="https://github.com/coinmetrics/data/blob/master/csv/btc.csv">Coin Metrics</a> · <a href="https://www.swanbitcoin.com/education/bitcoin-halving-dates/">Halving-Termine</a> · Stand 18.12.2026
+              <button id="bitcoin-scale" type="button">Logarithmisch</button>
+              <a href="#/bitcoin-supply/1">Zurück ↑</a>
+            </small>
+            <aside class="notes">
+              Grün markiert ausgewählte Rekordstände, Rot den niedrigsten Tageskurs zwischen zwei markierten Hochs. Der letzte rote Punkt zeigt das bisherige Tief seit dem jüngsten Hoch.
+              Die frühen Kurse liegen auf der linearen Skala nahe der Nulllinie. Auf der logarithmischen Skala bedeutet jede Stufe eine Verzehnfachung.
+              Das nächste Halving findet bei Block 1.050.000 statt. Der genaue Termin hängt davon ab, wie schnell neue Blöcke entstehen. Aus dem zeitlichen Verlauf allein lässt sich keine Ursache für Kursänderungen ableiten.
+            </aside>
+          </section>
+        </section>
+        <section id="fin" data-background-color="#000">
+          <h1 style="font: italic 5em/1.2 'Baskerville', 'Times New Roman', serif; text-transform: none; margin: 0;">Fin</h1>
         </section>
 			</div>
 		</div>
@@ -509,6 +591,15 @@
 		<script src="plugin/markdown/markdown.js"></script>
 		<script src="plugin/highlight/highlight.js"></script>
 		<script>
+      const chart = document.querySelector('#bitcoin-halvings img');
+      const scaleButton = document.querySelector('#bitcoin-scale');
+
+      scaleButton.addEventListener('click', () => {
+        const showLogScale = chart.getAttribute('src') === 'img/bitcoin-halvings.svg';
+        chart.src = showLogScale ? 'img/bitcoin-halvings-log.svg' : 'img/bitcoin-halvings.svg';
+        scaleButton.textContent = showLogScale ? 'Linear' : 'Logarithmisch';
+      });
+
 			// More info about initialization & config:
 			// - https://revealjs.com/initialization/
 			// - https://revealjs.com/config/
